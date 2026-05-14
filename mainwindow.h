@@ -10,70 +10,70 @@
 
 class MainWindow : public QMainWindow
 {
-  Q_OBJECT
+    Q_OBJECT
 
 public:
-  MainWindow(QWidget* parent = 0);
-  ~MainWindow();
+    MainWindow(QWidget* parent = 0);
+    ~MainWindow();
 
 protected:
-  void createLeftCefView();
-  void createRightCefView();
-  void setupWindow();
+    void createLeftCefView();
+    void createRightCefView();
+    void setupWindow();
 
-  // QCefView slots
+    // QCefView slots
 protected slots:
 
-  void onInvokeMethod(const QCefBrowserId& browserId,
-                      const QCefFrameId& frameId,
-                      const QString& method,
-                      const QVariantList& arguments);
+    void onInvokeMethod(const QCefBrowserId& browserId,
+                        const QCefFrameId& frameId,
+                        const QString& method,
+                        const QVariantList& arguments);
 
-  void onQCefUrlRequest(const QCefBrowserId& browserId, const QCefFrameId& frameId, const QString& url);
+    void onQCefUrlRequest(const QCefBrowserId& browserId, const QCefFrameId& frameId, const QString& url);
 
-  void onQCefQueryRequest(const QCefBrowserId& browserId, const QCefFrameId& frameId, const QCefQuery& query);
+    void onQCefQueryRequest(const QCefBrowserId& browserId, const QCefFrameId& frameId, const QCefQuery& query);
 
-  void onJavascriptResult(const QCefBrowserId& browserId,
-                          const QCefFrameId& frameId,
-                          const QString& context,
-                          const QVariant& result);
+    void onJavascriptResult(const QCefBrowserId& browserId,
+                            const QCefFrameId& frameId,
+                            const QString& context,
+                            const QVariant& result);
 
-  void onLoadingStateChanged(const QCefBrowserId& browserId, bool isLoading, bool canGoBack, bool canGoForward);
+    void onLoadingStateChanged(const QCefBrowserId& browserId, bool isLoading, bool canGoBack, bool canGoForward);
 
-  void onLoadStart(const QCefBrowserId& browserId, const QCefFrameId& frameId, bool isMainFrame, int transitionType);
+    void onLoadStart(const QCefBrowserId& browserId, const QCefFrameId& frameId, bool isMainFrame, int transitionType);
 
-  void onLoadEnd(const QCefBrowserId& browserId, const QCefFrameId& frameId, bool isMainFrame, int httpStatusCode);
+    void onLoadEnd(const QCefBrowserId& browserId, const QCefFrameId& frameId, bool isMainFrame, int httpStatusCode);
 
-  void onLoadError(const QCefBrowserId& browserId,
-                   const QCefFrameId& frameId,
-                   bool isMainFrame,
-                   int errorCode,
-                   const QString& errorMsg,
-                   const QString& failedUrl);
+    void onLoadError(const QCefBrowserId& browserId,
+                     const QCefFrameId& frameId,
+                     bool isMainFrame,
+                     int errorCode,
+                     const QString& errorMsg,
+                     const QString& failedUrl);
 
-  // ui slots
+    // ui slots
 protected slots:
-  void onBtnShowDevToolsClicked();
+    void onBtnShowDevToolsClicked();
 
-  void onBtnReloadRightViewClicked();
+    void onBtnReloadRightViewClicked();
 
-  void onBtnRecreateRightViewClicked();
+    void onBtnRecreateRightViewClicked();
 
-  void onBtnChangeColorClicked();
+    void onBtnChangeColorClicked();
 
-  void onBtnSetFocusClicked();
+    void onBtnSetFocusClicked();
 
-  void onBtnCallJSCodeClicked();
+    void onBtnCallJSCodeClicked();
 
-  void onBtnNewBrowserClicked();
+    void onBtnNewBrowserClicked();
 
-  void onCbbZoomLeveChanged(const QString& text);
+    void onCbbZoomLeveChanged(const QString& text);
 
 private:
-  Ui::MainWindow m_ui;
+    Ui::MainWindow m_ui;
 
-  QCefView* m_pLeftCefViewWidget = nullptr;
-  QCefView* m_pRightCefViewWidget = nullptr;
+    QCefView* m_pLeftCefViewWidget = nullptr;
+    QCefView* m_pRightCefViewWidget = nullptr;
 };
 
 #endif // QCEFVIEWTEST_H

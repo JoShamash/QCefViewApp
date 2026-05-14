@@ -10,17 +10,17 @@
 class DownloadManager
 {
 public:
-  static DownloadManager& getInstance();
+    static DownloadManager& getInstance();
 
-  void AddNewDownloadItem(const QSharedPointer<QCefDownloadItem>& item);
+    void AddNewDownloadItem(const QSharedPointer<QCefDownloadItem>& item);
 
-  void UpdateDownloadItem(const QSharedPointer<QCefDownloadItem>& item);
+    void UpdateDownloadItem(const QSharedPointer<QCefDownloadItem>& item);
 
 private:
-  DownloadManager();
-  ~DownloadManager();
+    DownloadManager();
+    ~DownloadManager();
 
-  QMap<qint32, QSharedPointer<QCefDownloadItem>> m_mapDownloadingItem;
+    QMap<qint32, QSharedPointer<QCefDownloadItem>> m_mapDownloadingItem;
 };
 
 #endif
