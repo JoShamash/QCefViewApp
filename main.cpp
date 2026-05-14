@@ -39,10 +39,10 @@ int main(int argc, char* argv[])
     // build QCefConfig
     QCefConfig config;
     // set user agent
-    // config.setUserAgent("QCefViewTest");
+    config.setUserAgent("QCefViewApp");
     // set log level
     config.setLogLevel(QCefConfig::LOGSEVERITY_DEFAULT);
-    // set JSBridge object name (default value is CefViewClient)
+    // set JSBridge objhttp://127.0.0.1:9000ect name (default value is CefViewClient)
     config.setBridgeObjectName("CallBridge");
     // set Built-in scheme name (default value is CefView)
     config.setBuiltinSchemeName("CefView");
@@ -50,7 +50,7 @@ int main(int argc, char* argv[])
     config.setRemoteDebuggingPort(9000);
     // set background color for all browsers
     // (QCefSetting.setBackgroundColor will overwrite this value for specified browser instance)
-    // config.setBackgroundColor(Qt::lightGray);
+    config.setBackgroundColor(Qt::lightGray);
 
     // windowlessRenderingEnabled is set to true by default,
     // set to false to disable the OSR mode

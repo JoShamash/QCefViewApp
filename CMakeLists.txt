@@ -95,8 +95,21 @@ target_link_libraries(QCefViewApp PRIVATE
 
 target_include_directories(QCefViewApp PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/QCefView/include
-    ${CEF_INCLUDE_PATH}
 )
+
+# 手动定位 CEF 的 include 目录
+file(GLOB_RECURSE CEF_VERSION_H "${CMAKE_BINARY_DIR}/_deps/cefviewcore-src-*/dep/cef_binary_*/include/cef_version.h")
+if(CEF_VERSION_H)
+    get_filename_component(CEF_INCLUDE_DIR "${CEF_VERSION_H}" DIRECTORY)
+        target_include_directories(QCefViewApp PRIVATE "${CEF_INCLUDE_DIR}")
+    message(STATUS "Found CEF include: ${CEF_INCLUDE_DIR}")
+
+    get_filename_component(CEF_ROOT_DIR "${CEF_INCLUDE_DIR}" DIRECTORY)
+        target_include_directories(QCefViewApp PRIVATE "${CEF_ROOT_DIR}")
+    message(STATUS "Found CEF root to include: ${CEF_ROOT_DIR}")
+else()
+    message(WARNING "Could not auto-find CEF include. Custom scheme handler will not compile.")
+endif()
 
 # Windows 下添加 post-build 命令复制 CEF 运行时文件
 if(WIN32)

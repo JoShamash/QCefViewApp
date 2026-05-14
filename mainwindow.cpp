@@ -10,9 +10,11 @@
 #include <QRandomGenerator>
 
 #include <QCefContext.h>
+#include <cef_scheme.h>
 
 #define URL_ROOT "http://QCefViewDoc"
-#define LEFT_INDEX_URL URL_ROOT "/left.html"
+// #define LEFT_INDEX_URL URL_ROOT "/left.html"
+#define LEFT_INDEX_URL URL_ROOT "/dist/index.html"
 #define RIGHT_INDEX_URL URL_ROOT "/right.html"
 
 MainWindow::MainWindow(QWidget* parent)
@@ -45,6 +47,13 @@ MainWindow::MainWindow(QWidget* parent)
     QString webResourceDir = /*QString("file://") +*/ QDir::toNativeSeparators(dir.filePath("../Resources/webres"));
 #else
     QString webResourceDir = /*QString("file://") +*/ QDir::toNativeSeparators(dir.filePath("webres"));
+#endif
+
+#if defined(_DEBUG)
+    qDebug() << "=== Resource Debug ===";
+    qDebug() << "webResourceDir:" << webResourceDir;
+    qDebug() << "URL_ROOT:" << URL_ROOT;
+    qDebug() << "Looking for:" << LEFT_INDEX_URL;
 #endif
 
     // add a local folder to URL map (global)
